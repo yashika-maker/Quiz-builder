@@ -91,7 +91,7 @@ def quiz_setup():
 
 
 # -------------------------------
-# SETUP QUIZ (receives form data from quiz_setup.html)
+# SETUP QUIZ
 # -------------------------------
 @app.route("/setup_quiz", methods=["POST"])
 def setup_quiz():
@@ -153,10 +153,37 @@ def join_room():
         session["room"] = room_code
         session["player_name"] = player_name
         session["is_host"] = False
+        session["has_character"] = False
 
         return redirect(url_for("room"))
     else:
         return "Room does not exist"
+
+
+# -------------------------------
+# SELECT CHARACTER
+# -------------------------------
+@app.route("/select_character", methods=["POST"])
+def select_character():
+    room_code = session.get("room")
+    player_name = session.get("player_name")
+    character = request.form.get("character")
+
+    if not room_code or not player_name or not character:
+        return redirect(url_for("home"))
+
+    ref = db.reference(f"rooms/{room_code}/players")
+    players = ref.get()
+
+    if players:
+        for key, value in players.items():
+            if value.get("name") == player_name:
+                ref.child(key).update({"character": character})
+                break
+
+    session["has_character"] = True
+
+    return redirect(url_for("room"))
 
 
 # -------------------------------
@@ -175,15 +202,34 @@ def room():
     if not room_data:
         return redirect(url_for("home"))
 
+    is_host = session.get("is_host", False)
+    has_character = session.get("has_character", False)
+
     return render_template(
         "room.html",
         room_code=room_code,
-        room=room_data
+        room=room_data,
+        is_host=is_host,
+        has_character=has_character
     )
+
+
+# -------------------------------
+# START GAME
+# -------------------------------
+@app.route("/start_game/<room_code>", methods=["POST"])
+def start_game(room_code):
+    if not session.get("is_host"):
+        return redirect(url_for("home"))
+
+    ref = db.reference(f"rooms/{room_code}")
+    ref.update({"status": "playing"})
+
+    return redirect(url_for("room"))
 
 
 # -------------------------------
 # RUN APP
 # -------------------------------
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(host="0.0.0.0", port=5050, debug=True)
