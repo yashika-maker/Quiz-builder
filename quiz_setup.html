@@ -1,4 +1,3 @@
-html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,9 +6,9 @@ html
     <title>Quiz Setup - Quizora</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="htt...ap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
-        @import url('htt...');
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700;900&display=swap');
         
         * {
             margin: 0;
@@ -60,7 +59,6 @@ html
             z-index: 0;
         }
         
-        /* Decorative circle */
         body::after {
             content: '';
             position: fixed;
@@ -80,7 +78,6 @@ html
             to { transform: rotate(360deg); }
         }
         
-        /* Decorative Shapes */
         .decorative-shapes {
             position: fixed;
             top: 0;
@@ -260,7 +257,6 @@ html
             cursor: pointer;
         }
         
-        /* Difficulty Buttons */
         .difficulty-options {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -292,7 +288,6 @@ html
             transform: translate(-2px, -2px);
         }
         
-        /* Toggle Switch */
         .toggle-group {
             display: flex;
             align-items: center;
@@ -339,7 +334,6 @@ html
             transform: translateX(30px);
         }
         
-        /* Time Limit Options */
         .time-options {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -370,7 +364,6 @@ html
             transform: translate(-2px, -2px);
         }
         
-        /* Answer Reveal Options */
         .reveal-options {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -401,7 +394,6 @@ html
             transform: translate(-2px, -2px);
         }
         
-        /* Buttons */
         .btn-group {
             display: flex;
             gap: 1rem;
@@ -703,7 +695,6 @@ html
             const numQuestions = document.getElementById('num_questions').value;
             const difficulty = document.getElementById('difficulty').value;
             
-            // Validation
             if (!topic) {
                 alert('Please enter a quiz topic');
                 return;
@@ -719,16 +710,13 @@ html
                 return;
             }
             
-            // Transfer data to step 2
             document.getElementById('topic_hidden').value = topic;
             document.getElementById('num_questions_hidden').value = numQuestions;
             document.getElementById('difficulty_hidden').value = difficulty;
             
-            // Show step 2, hide step 1
             document.getElementById('step1').classList.add('hidden');
             document.getElementById('step2').classList.remove('hidden');
             
-            // Scroll to top
             window.scrollTo(0, 0);
         }
         
@@ -754,6 +742,7 @@ html
             if (answerRevealEnabled === 'true' && !answerRevealMode) {
                 e.preventDefault();
                 alert('Please select an answer reveal mode or disable the option');
+                return;
             }
         });
     </script>

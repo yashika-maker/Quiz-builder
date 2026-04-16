@@ -53,8 +53,6 @@ def home():
 
 # -------------------------------
 # CREATE ROOM
-# Host enters name first
-# Then goes to quiz setup page
 # -------------------------------
 @app.route("/create_room", methods=["POST"])
 def create_room():
@@ -81,7 +79,6 @@ def create_room():
 
 # -------------------------------
 # QUIZ SETUP PAGE
-# Host enters topic, difficulty, etc.
 # -------------------------------
 @app.route("/quiz_setup")
 def quiz_setup():
@@ -94,12 +91,10 @@ def quiz_setup():
 
 
 # -------------------------------
-# GENERATE QUIZ
-# Reads quiz settings from quiz_setup.html
-# Saves them to Firebase
+# SETUP QUIZ (receives form data from quiz_setup.html)
 # -------------------------------
-@app.route("/generate_quiz", methods=["POST"])
-def generate_quiz():
+@app.route("/setup_quiz", methods=["POST"])
+def setup_quiz():
     room_code = session.get("room")
 
     if not room_code:
@@ -108,14 +103,12 @@ def generate_quiz():
     topic = request.form.get("topic")
     difficulty = request.form.get("difficulty")
     num_questions = request.form.get("num_questions")
-    answer_mode = request.form.get("answer_mode")
+    answer_reveal_mode = request.form.get("answer_reveal_mode")
     time_limit = request.form.get("time_limit")
 
     if not topic or not difficulty or not num_questions:
         return "Missing quiz details"
 
-    # For now this creates sample questions.
-    # Later we will replace this with real AI generation.
     quiz_questions = generate_sample_quiz(topic, difficulty, num_questions)
 
     ref = db.reference(f"rooms/{room_code}")
@@ -123,7 +116,7 @@ def generate_quiz():
         "topic": topic,
         "difficulty": difficulty,
         "num_questions": int(num_questions),
-        "answer_mode": answer_mode,
+        "answer_reveal_mode": answer_reveal_mode,
         "time_limit": int(time_limit) if time_limit else None,
         "quiz": quiz_questions,
         "status": "waiting"
@@ -134,7 +127,6 @@ def generate_quiz():
 
 # -------------------------------
 # JOIN ROOM
-# Player enters name + room code
 # -------------------------------
 @app.route("/join_room", methods=["POST"])
 def join_room():
@@ -164,12 +156,11 @@ def join_room():
 
         return redirect(url_for("room"))
     else:
-        return "Room does not exist 😢"
+        return "Room does not exist"
 
 
 # -------------------------------
 # ROOM PAGE
-# Shows room code and room details
 # -------------------------------
 @app.route("/room")
 def room():
