@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Quiz Room</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Nunito',sans-serif;
+background:#FAFAFA;
+color:#0A0A0A;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:2rem;
+}
+
+.room-card{
+width:100%;
+max-width:700px;
+background:white;
+border:3px solid #0A0A0A;
+box-shadow:8px 8px 0px 0px rgba(10,10,10,1);
+padding:3rem;
+text-align:center;
+}
+
+.room-title{
+font-size:2.5rem;
+font-weight:900;
+margin-bottom:1rem;
+}
+
+.room-subtitle{
+font-size:1rem;
+color:#666;
+margin-bottom:2rem;
+text-transform:uppercase;
+letter-spacing:0.08em;
+font-weight:700;
+}
+
+.code-box{
+background:#FFD836;
+border:3px solid #0A0A0A;
+box-shadow:5px 5px 0px 0px rgba(10,10,10,1);
+padding:1.5rem;
+margin-bottom:2rem;
+}
+
+.code-label{
+font-size:0.9rem;
+font-weight:700;
+text-transform:uppercase;
+margin-bottom:0.75rem;
+}
+
+.room-code{
+font-family:'Space Mono',monospace;
+font-size:2rem;
+font-weight:700;
+letter-spacing:0.2em;
+}
+
+.btn{
+border:3px solid #0A0A0A;
+background:#0A0A0A;
+color:#FFD836;
+font-weight:900;
+font-size:1rem;
+text-transform:uppercase;
+padding:1rem 1.5rem;
+cursor:pointer;
+box-shadow:5px 5px 0px 0px rgba(255,216,54,1);
+transition:all 0.15s ease;
+}
+
+.btn:hover{
+transform:translate(4px,4px);
+box-shadow:none;
+}
+
+.copied-text{
+margin-top:1rem;
+font-size:0.95rem;
+font-weight:700;
+color:green;
+display:none;
+}
+
+.waiting-text{
+margin-top:2rem;
+font-weight:700;
+color:#555;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="room-card">
+
+<h1 class="room-title">Room Created</h1>
+
+<p class="room-subtitle">
+Share this code with players
+</p>
+
+<div class="code-box">
+
+<div class="code-label">
+Room Code
+</div>
+
+<div class="room-code" id="roomCode">
+{{ room_code }}
+</div>
+
+</div>
+
+<button class="btn" onclick="copyRoomCode()">
+Copy Code
+</button>
+
+<div class="copied-text" id="copiedText">
+Code copied!
+</div>
+
+<p class="waiting-text">
+Waiting for players to join...
+</p>
+
+</div>
+
+<script>
+
+function copyRoomCode(){
+
+const code=document.getElementById("roomCode").textContent;
+
+const copiedText=document.getElementById("copiedText");
+
+navigator.clipboard.writeText(code).then(()=>{
+
+copiedText.style.display="block";
+
+setTimeout(()=>{
+
+copiedText.style.display="none";
+
+},2000);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>

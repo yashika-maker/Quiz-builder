@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Quiz Builder - Enter Room</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #FAFAFA;
+            color: #0A0A0A;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Welcome Hero Section */
+        .welcome-section {
+            background: linear-gradient(135deg, #FFD836 0%, #FFA726 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .welcome-background {
+            display: none;
+        }
+        
+        /* Doodle Elements for Welcome Section */
+        .welcome-doodles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .doodle {
+            position: absolute;
+            stroke: rgba(0, 0, 0, 0.15);
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        
+        .doodle-star {
+            top: 15%;
+            left: 10%;
+            width: 60px;
+            height: 60px;
+            animation: spin 20s linear infinite;
+        }
+        
+        .doodle-arrow {
+            top: 20%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            animation: bounce2 3s ease-in-out infinite;
+        }
+        
+        .doodle-zigzag {
+            bottom: 20%;
+            left: 12%;
+            width: 100px;
+            height: 40px;
+            animation: wiggle 4s ease-in-out infinite;
+        }
+        
+        .doodle-circle {
+            bottom: 25%;
+            right: 10%;
+            width: 70px;
+            height: 70px;
+            animation: pulse2 3s ease-in-out infinite;
+        }
+        
+        .doodle-lightning {
+            top: 50%;
+            left: 5%;
+            width: 50px;
+            height: 80px;
+            animation: flash 2s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounce2 {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        @keyframes pulse2 {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+        
+        @keyframes flash {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+        
+        .welcome-content {
+            position: relative;
+            z-index: 10;
+            max-width: 900px;
+        }
+        
+        .welcome-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            color: #0A0A0A;
+            margin-bottom: 2rem;
+            text-shadow: 3px 3px 0px rgba(255, 255, 255, 0.5);
+        }
+        
+        @media (min-width: 640px) {
+            .welcome-title {
+                font-size: 5rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .welcome-title {
+                font-size: 6.5rem;
+            }
+        }
+        
+        .welcome-subtitle {
+            font-size: 1.25rem;
+            font-weight: 400;
+            font-family: 'Poppins', sans-serif;
+            letter-spacing: 0.15em;
+            color: #0A0A0A;
+            margin-bottom: 4rem;
+        }
+        
+        @media (min-width: 640px) {
+            .welcome-subtitle {
+                font-size: 1.5rem;
+            }
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            color: #0A0A0A;
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+        }
+        
+        .scroll-arrow {
+            width: 24px;
+            height: 24px;
+            border-left: 3px solid #0A0A0A;
+            border-bottom: 3px solid #0A0A0A;
+            transform: rotate(-45deg);
+        }
+        
+        /* Left Column - Hero Section */
+        .hero-section {
+            display: none;
+        }
+        
+        .hero-background {
+            display: none;
+        }
+        
+        .hero-content {
+            display: none;
+        }
+        
+        .hero-title {
+            display: none;
+        }
+        
+        .hero-subtitle {
+            display: none;
+        }
+        
+        /* Join Room Section */
+        .form-section {
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(255, 216, 54, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 85% 85%, rgba(255, 167, 38, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 50% 50%, rgba(255, 216, 54, 0.03) 0%, transparent 40%),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 60px,
+                    rgba(255, 216, 54, 0.03) 60px,
+                    rgba(255, 216, 54, 0.03) 61px
+                ),
+                repeating-linear-gradient(
+                    -45deg,
+                    transparent,
+                    transparent 60px,
+                    rgba(255, 216, 54, 0.03) 60px,
+                    rgba(255, 216, 54, 0.03) 61px
+                ),
+                linear-gradient(135deg, #FAFAFA 0%, #F0F0F0 100%);
+            padding: 5rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Decorative dots pattern */
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle, rgba(255, 216, 54, 0.12) 1.5px, transparent 1.5px);
+            background-size: 50px 50px;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        /* Decorative accent circles */
+        .form-section::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 216, 54, 0.15);
+            top: -100px;
+            right: -100px;
+            pointer-events: none;
+            z-index: 0;
+            animation: rotate 30s linear infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(5deg); }
+            50% { transform: translate(-10px, 20px) rotate(-5deg); }
+            75% { transform: translate(15px, 10px) rotate(3deg); }
+        }
+        
+        /* Decorative Shapes for Form Section */
+        .decorative-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+        
+        .shape {
+            position: absolute;
+            stroke: #FFD836;
+            fill: none;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: 0.4;
+        }
+        
+        .shape-1 {
+            top: 10%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .shape-2 {
+            bottom: 15%;
+            left: 10%;
+            width: 70px;
+            height: 70px;
+            animation: float 5s ease-in-out infinite reverse;
+        }
+        
+        .shape-3 {
+            top: 40%;
+            left: 8%;
+            width: 60px;
+            height: 60px;
+            animation: rotate 8s linear infinite;
+        }
+        
+        .shape-4 {
+            bottom: 25%;
+            right: 12%;
+            width: 90px;
+            height: 50px;
+            animation: wiggle 4s ease-in-out infinite;
+        }
+        
+        .shape-5 {
+            top: 20%;
+            left: 20%;
+            width: 50px;
+            height: 50px;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(15px, -15px) rotate(3deg); }
+            50% { transform: translate(-10px, 15px) rotate(-3deg); }
+            75% { transform: translate(10px, 8px) rotate(2deg); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1);
+                opacity: 0.3;
+            }
+            50% { 
+                transform: scale(1.05);
+                opacity: 0.5;
+            }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        
+        @media (min-width: 640px) {
+            .form-section {
+                padding: 3rem;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .form-section {
+                padding: 6rem;
+            }
+        }
+        
+        .form-card {
+            background: #FAFAFA;
+            border: 3px solid #0A0A0A;
+            box-shadow: 8px 8px 0px 0px rgba(10, 10, 10, 1);
+            padding: 3rem 2rem;
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        @media (min-width: 640px) {
+            .form-card {
+                padding: 3.5rem;
+            }
+        }
+        
+        .form-title {
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+            color: #0A0A0A;
+        }
+        
+        @media (min-width: 640px) {
+            .form-title {
+                font-size: 2.5rem;
+            }
+        }
+        
+        .form-description {
+            font-size: 0.875rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #71717A;
+            margin-bottom: 2.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.75rem;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: #0A0A0A;
+            margin-bottom: 0.75rem;
+        }
+        
+        @media (min-width: 640px) {
+            .form-label {
+                font-size: 0.875rem;
+            }
+        }
+        
+        .form-input {
+            width: 100%;
+            border: 2px solid #0A0A0A;
+            background: #FFFFFF;
+            padding: 0.875rem 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: 'Nunito', sans-serif;
+            color: #0A0A0A;
+            transition: all 0.2s ease;
+        }
+        
+        @media (min-width: 640px) {
+            .form-input {
+                font-size: 1.125rem;
+                padding: 1rem 1.25rem;
+            }
+        }
+        
+        .form-input:focus {
+            outline: none;
+            background: #FFFFFF;
+            box-shadow: 4px 4px 0px 0px rgba(10, 10, 10, 1);
+            transform: translate(-2px, -2px);
+        }
+        
+        .form-input::placeholder {
+            color: #A1A1AA;
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 2.5rem;
+        }
+        
+        @media (min-width: 640px) {
+            .button-group {
+                flex-direction: row;
+                gap: 1.25rem;
+            }
+        }
+        
+        .btn {
+            border: 3px solid #0A0A0A;
+            font-weight: 900;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            font-family: 'Nunito', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+        
+        @media (min-width: 640px) {
+            .btn {
+                font-size: 1.125rem;
+                padding: 1.125rem 2rem;
+            }
+        }
+        
+        .btn-primary {
+            background: #FFD836;
+            color: #0A0A0A;
+            border-color: #0A0A0A;
+            box-shadow: 6px 6px 0px 0px rgba(10, 10, 10, 1);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: none;
+            transform: translate(6px, 6px);
+        }
+        
+        .btn-primary:active {
+            transform: translate(6px, 6px);
+            box-shadow: none;
+        }
+        
+        .btn-secondary {
+            background: #FFFFFF;
+            color: #0A0A0A;
+            border-color: #0A0A0A;
+            box-shadow: 6px 6px 0px 0px rgba(10, 10, 10, 1);
+        }
+        
+        .btn-secondary:hover {
+            background: #0A0A0A;
+            color: #FFFFFF;
+            box-shadow: none;
+            transform: translate(6px, 6px);
+        }
+        
+        .btn-secondary:active {
+            transform: translate(6px, 6px);
+            box-shadow: none;
+        }
+        
+        .divider {
+            display: flex;
+            align-items: center;
+            margin: 2rem 0;
+            color: #A1A1AA;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 2px solid #52525B;
+        }
+        
+        .divider span {
+            padding: 0 1rem;
+        }
+        
+        /* Toast notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: #F4F4F0;
+            color: #0A0A0A;
+            padding: 1rem 1.5rem;
+            border: 2px solid #F4F4F0;
+            box-shadow: 6px 6px 0px 0px rgba(255, 216, 54, 1);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.3s ease;
+        }
+        
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Welcome Hero Section -->
+        <div class="welcome-section" id="welcome">
+            <!-- Doodle Elements -->
+            <div class="welcome-doodles">
+                <!-- Star Doodle -->
+                <svg class="doodle doodle-star" viewBox="0 0 60 60">
+                    <path d="M30 5 L35 20 L50 25 L35 30 L30 45 L25 30 L10 25 L25 20 Z" />
+                </svg>
+                
+                <!-- Arrow Doodle -->
+                <svg class="doodle doodle-arrow" viewBox="0 0 80 80">
+                    <path d="M10 40 L60 40 M60 40 L45 25 M60 40 L45 55" />
+                </svg>
+                
+                <!-- Zigzag Doodle -->
+                <svg class="doodle doodle-zigzag" viewBox="0 0 100 40">
+                    <path d="M0 20 L20 5 L40 35 L60 5 L80 35 L100 20" />
+                </svg>
+                
+                <!-- Circle Doodle -->
+                <svg class="doodle doodle-circle" viewBox="0 0 70 70">
+                    <circle cx="35" cy="35" r="30" />
+                    <circle cx="35" cy="35" r="20" />
+                </svg>
+                
+                <!-- Lightning Doodle -->
+                <svg class="doodle doodle-lightning" viewBox="0 0 50 80">
+                    <path d="M25 0 L10 40 L25 40 L15 80 L40 30 L25 30 L35 0 Z" />
+                </svg>
+            </div>
+            
+            <div class="welcome-content">
+                <h1 class="welcome-title">Welcome to Quizora</h1>
+                <p class="welcome-subtitle">Create, Play, Learn</p>
+            </div>
+            <div class="scroll-indicator" onclick="document.getElementById('choiceSection').scrollIntoView({behavior: 'smooth'})">
+                <span>Scroll Down</span>
+                <div class="scroll-arrow"></div>
+            </div>
+        </div>
+        
+        <!-- Choice Section -->
+        <div class="form-section" id="choiceSection" style="display: flex;">
+            <!-- Large decorative circle in corner -->
+            <div style="position: absolute; bottom: -150px; left: -150px; width: 400px; height: 400px; border: 3px dashed rgba(255, 216, 54, 0.2); border-radius: 50%; z-index: 0; animation: rotate 25s linear infinite reverse;"></div>
+            
+            <!-- Decorative Shapes -->
+            <div class="decorative-shapes">
+                <svg class="shape shape-1" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="35" />
+                    <circle cx="28" cy="32" r="3" fill="#FFD836" />
+                    <circle cx="52" cy="32" r="3" fill="#FFD836" />
+                    <path d="M25 50 Q40 60 55 50" />
+                </svg>
+                
+                <svg class="shape shape-2" viewBox="0 0 70 70">
+                    <path d="M35 55 C20 45, 10 35, 10 25 C10 15, 15 10, 22 10 C28 10, 32 13, 35 18 C38 13, 42 10, 48 10 C55 10, 60 15, 60 25 C60 35, 50 45, 35 55 Z" />
+                </svg>
+                
+                <svg class="shape shape-3" viewBox="0 0 60 60">
+                    <path d="M30 10 Q40 10, 45 15 T50 30 T45 45 T30 50 T15 45 T10 30 T15 15 T30 10" />
+                </svg>
+                
+                <svg class="shape shape-4" viewBox="0 0 90 50">
+                    <path d="M10 25 L20 25 M15 20 L15 30 M40 15 L50 15 M45 10 L45 20 M70 20 L80 20 M75 15 L75 25" />
+                </svg>
+                
+                <svg class="shape shape-5" viewBox="0 0 50 50">
+                    <path d="M10 30 Q10 20, 18 20 Q18 12, 25 12 Q32 12, 32 20 Q40 20, 40 30 Q40 35, 35 35 L15 35 Q10 35, 10 30 Z" />
+                </svg>
+            </div>
+            
+            <div class="form-card">
+                <h2 class="form-title" style="text-align: center; margin-bottom: 1rem;">Choose an Option</h2>
+                <p class="form-description" style="text-align: center; margin-bottom: 3rem;">What would you like to do?</p>
+                
+                <div class="button-group" style="flex-direction: column; gap: 1.5rem;">
+                    <button 
+                        type="button" 
+                        class="btn btn-primary" 
+                        data-testid="select-join-button"
+                        onclick="showJoinPanel()"
+                        style="flex: none; width: 100%;">
+                        Join Existing Quiz
+                    </button>
+                    <button 
+                        type="button" 
+                        class="btn btn-secondary" 
+                        data-testid="select-create-button"
+                        onclick="showCreatePanel()"
+                        style="flex: none; width: 100%;">
+                        Create New Quiz
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Join Room Section -->
+        <div class="form-section" id="joinSection" style="display: none;">
+            <!-- Large decorative circle in corner -->
+            <div style="position: absolute; bottom: -150px; left: -150px; width: 400px; height: 400px; border: 3px dashed rgba(255, 216, 54, 0.2); border-radius: 50%; z-index: 0; animation: rotate 25s linear infinite reverse;"></div>
+            
+            <!-- Decorative Shapes -->
+            <div class="decorative-shapes">
+                <svg class="shape shape-1" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="35" />
+                    <circle cx="28" cy="32" r="3" fill="#FFD836" />
+                    <circle cx="52" cy="32" r="3" fill="#FFD836" />
+                    <path d="M25 50 Q40 60 55 50" />
+                </svg>
+                
+                <svg class="shape shape-2" viewBox="0 0 70 70">
+                    <path d="M35 55 C20 45, 10 35, 10 25 C10 15, 15 10, 22 10 C28 10, 32 13, 35 18 C38 13, 42 10, 48 10 C55 10, 60 15, 60 25 C60 35, 50 45, 35 55 Z" />
+                </svg>
+                
+                <svg class="shape shape-3" viewBox="0 0 60 60">
+                    <path d="M30 10 Q40 10, 45 15 T50 30 T45 45 T30 50 T15 45 T10 30 T15 15 T30 10" />
+                </svg>
+                
+                <svg class="shape shape-4" viewBox="0 0 90 50">
+                    <path d="M10 25 L20 25 M15 20 L15 30 M40 15 L50 15 M45 10 L45 20 M70 20 L80 20 M75 15 L75 25" />
+                </svg>
+                
+                <svg class="shape shape-5" viewBox="0 0 50 50">
+                    <path d="M10 30 Q10 20, 18 20 Q18 12, 25 12 Q32 12, 32 20 Q40 20, 40 30 Q40 35, 35 35 L15 35 Q10 35, 10 30 Z" />
+                </svg>
+            </div>
+            
+            <div class="form-card">
+                <h2 class="form-title">Join Quiz</h2>
+                <p class="form-description">Enter your details below</p>
+                
+                <form id="joinForm" action="/join_room" method="POST">
+                    <div class="form-group">
+                        <label for="joinName" class="form-label">Your Name</label>
+                        <input 
+                            type="text" 
+                            id="joinName" 
+                            name="player_name"
+                            class="form-input" 
+                            placeholder="Enter your name"
+                            data-testid="join-name-input"
+                            required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="joinRoomCode" class="form-label">Room Code</label>
+                        <input 
+                            type="text" 
+                            id="joinRoomCode" 
+                            name="room_code"
+                            class="form-input" 
+                            placeholder="Enter room code"
+                            data-testid="join-room-code-input"
+                            required>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button 
+                            type="button" 
+                            class="btn btn-secondary" 
+                            onclick="goBack()"
+                            style="flex: 0.4;">
+                            Back
+                        </button>
+                        <button 
+                            type="submit" 
+                            class="btn btn-primary" 
+                            data-testid="join-room-button"
+                            
+                            style="flex: 1;">
+                            Join Room
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Create Room Section -->
+        <div class="form-section" id="createSection" style="display: none;">
+            <!-- Large decorative circle in corner -->
+            <div style="position: absolute; bottom: -150px; left: -150px; width: 400px; height: 400px; border: 3px dashed rgba(255, 216, 54, 0.2); border-radius: 50%; z-index: 0; animation: rotate 25s linear infinite reverse;"></div>
+            
+            <!-- Decorative Shapes -->
+            <div class="decorative-shapes">
+                <svg class="shape shape-1" viewBox="0 0 80 80">
+                    <circle cx="40" cy="40" r="35" />
+                    <circle cx="28" cy="32" r="3" fill="#FFD836" />
+                    <circle cx="52" cy="32" r="3" fill="#FFD836" />
+                    <path d="M25 50 Q40 60 55 50" />
+                </svg>
+                
+                <svg class="shape shape-2" viewBox="0 0 70 70">
+                    <path d="M35 55 C20 45, 10 35, 10 25 C10 15, 15 10, 22 10 C28 10, 32 13, 35 18 C38 13, 42 10, 48 10 C55 10, 60 15, 60 25 C60 35, 50 45, 35 55 Z" />
+                </svg>
+                
+                <svg class="shape shape-3" viewBox="0 0 60 60">
+                    <path d="M30 10 Q40 10, 45 15 T50 30 T45 45 T30 50 T15 45 T10 30 T15 15 T30 10" />
+                </svg>
+                
+                <svg class="shape shape-4" viewBox="0 0 90 50">
+                    <path d="M10 25 L20 25 M15 20 L15 30 M40 15 L50 15 M45 10 L45 20 M70 20 L80 20 M75 15 L75 25" />
+                </svg>
+                
+                <svg class="shape shape-5" viewBox="0 0 50 50">
+                    <path d="M10 30 Q10 20, 18 20 Q18 12, 25 12 Q32 12, 32 20 Q40 20, 40 30 Q40 35, 35 35 L15 35 Q10 35, 10 30 Z" />
+                </svg>
+            </div>
+            
+            <div class="form-card">
+                <h2 class="form-title">Create Quiz Room</h2>
+                <p class="form-description">Enter your name to generate room code</p>
+                
+                <form id="createForm" action="/create_room" method="POST">
+                    <div class="form-group">
+                        <label for="createName" class="form-label">Your Name</label>
+                        <input 
+                            type="text" 
+                            id="createName" 
+                            name="player_name"
+                            class="form-input" 
+                            placeholder="Enter your name"
+                            data-testid="create-name-input"
+                            required>
+                    </div>
+                    
+                    <div id="roomCodeDisplay" style="display: none; margin-bottom: 2rem;">
+                        <label class="form-label">Your Room Code</label>
+                        <div style="background: #FFD836; border: 3px solid #0A0A0A; padding: 1.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; box-shadow: 4px 4px 0px 0px rgba(10, 10, 10, 1);">
+                            <span id="generatedCode" data-testid="generated-room-code" style="font-size: 2rem; font-weight: 900; font-family: 'Space Mono', monospace; letter-spacing: 0.2em; color: #0A0A0A;"></span>
+                            <button 
+                                type="button" 
+                                class="btn" 
+                                data-testid="copy-code-button"
+                                onclick="copyRoomCode()"
+                                style="flex: none; padding: 0.75rem 1.5rem; background: #0A0A0A; color: #FFD836; border: 3px solid #0A0A0A; box-shadow: none; font-size: 0.875rem;">
+                                Copy Code
+                            </button>
+                        </div>
+                        <p style="margin-top: 1rem; font-size: 0.875rem; color: #71717A; text-align: center;">Share this code with others to join your quiz!</p>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button 
+                            type="button" 
+                            class="btn btn-secondary" 
+                            onclick="goBack()"
+                            style="flex: 0.4;">
+                            Back
+                        </button>
+                        <button 
+                            type="submit" 
+                            class="btn btn-primary" 
+                            data-testid="create-room-button"
+                            id="generateCodeBtn"
+                            
+                            style="flex: 1;">
+                            Generate Code
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+    
+    <script>
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+        
+        function showJoinPanel() {
+            document.getElementById('choiceSection').style.display = 'none';
+            document.getElementById('joinSection').style.display = 'flex';
+            document.getElementById('joinSection').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        function showCreatePanel() {
+            document.getElementById('choiceSection').style.display = 'none';
+            document.getElementById('createSection').style.display = 'flex';
+            document.getElementById('createSection').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        function goBack() {
+            document.getElementById('joinSection').style.display = 'none';
+            document.getElementById('createSection').style.display = 'none';
+            document.getElementById('choiceSection').style.display = 'flex';
+            
+            // Reset create form
+            document.getElementById('roomCodeDisplay').style.display = 'none';
+            document.getElementById('generateCodeBtn').textContent = 'Generate Code';
+            document.getElementById('createName').value = '';
+            
+            document.getElementById('choiceSection').scrollIntoView({behavior: 'smooth'});
+        }
+        
+        function generateRoomCode() {
+            const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let code = '';
+            for (let i = 0; i < 6; i++) {
+                code += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            return code;
+        }
+        
+        
+        
+        
+        
+        function copyRoomCode() {
+            const code = document.getElementById('generatedCode').textContent;
+            
+            navigator.clipboard.writeText(code).then(() => {
+                showToast('Room code copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = code;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('Room code copied!');
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+    "type": "service_account",
+    "project_id": "quiz-builder-26e4c",
+    "private_key_id": "ca63cb46fef6adc4624bdaf84e4fbe0313f59dc7",
+    "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvAIBADANBgkqhkiG9w0BAQEFAASCBKYwggSiAgEAAoIBAQC/q7a5nSAywzZO\nW0JY/Ss8Pt8VRmBUy1QrxXwd3m2oFR6iHZHV/GiP87IcFXcP3PwM8PMReUmNORqy\n3g4Tecat8iW3wPbiiG36SxIvWX2+uW63NhUZDrUfFBtJvZhAhbnB37YWFQeacjEg\nG+epy7sbRa/if2c1UUU+dvYubufEU0XU6UEpYj95X3mJPHmiaGB10pd0n+iI8FB9\n0z9SwrzBjVKvVbB1VVPSoS9cvpUIsIzzmKKoJLVG0B+XHGYQR4wHfZRfwDKVDtSw\nrO+FbZ/lIpE39XW86ax+SzjvfKFrAshVDCQvlOhW0tvsuw79OvyroYt6DEjjjAnw\n3dUlpJ2LAgMBAAECggEABp5QTfJ+BSK2glgmX1pGnurw2xQ2CVeIDYbhNUrT8ITi\nLOjme0Qe/DGHCe830EVqMqwzSHwurQC2ykxeog+Ha8Q7xy+TltjtK0JiW140uFxA\n1XS5n8bhPDR+iLpSQpAbjPVDnVmWjJ+60IgGJNfTGyr52tFZZ/7pbDHBaHMN77p9\nEqMHLZft58svNWiEVzccIzUi77JGidsFC/tMB/1Yg/qoAWAw762PlcoKw79yzFdG\nkNsnqPl74ORkpzT6ipEHvlp65MEkUkFpYzctnlQ4AcIWml5ZVGzUKT8ecaKURZ0a\n2PNyS2mnkt03tyM33r0+QEnDmucY9HxFdsNUpv7CIQKBgQDo4dGsuqlpSyBg/+2s\nvsQBoTVdh+o25UF1vQHlUDDzVVKweV/0Kr0Q5ZwGrhxx6fjINnzBzNwYlGNqHazL\nQYz9GBXMWTlF2tIvNb7m8Axy4LOkQpfZ3lqJ5TzYP9j9NnyfFUjfRpCcjM4XjOQR\nnxAz4cHuG3c3NCiCbLgaXYHyMQKBgQDSspmUlqSH7hhLQxa4Gsuynp949CbnlbSi\nh8OpgP/poFwewcJXgza3+EL5pXI5UO/GiKafkbyUvFlNjvigZu3hstvRnVFLl/2Q\nQUkeBQ0zIO4JTQrWCm7xCnzvXQ5T+nLguuv3Uq41yMxAqFwi0RamOcBnj19Z58/o\ndbDTSvlAewKBgAe9SXyWD39CUecnWjy9ckIjm2RqWexNHinNiDyYt6e+lCrtPbUd\nnn7rQo4uRx+6CNyOgwLlzgK7G7qxFccDfK4EmOTbqj2aEhYjkR6Xp7JBqXayB93j\nt9qRVb5SEOIJZ4bZ7DwPWkr5mvfJZOL5CE7RF+LT4thg0V/UQSIPLXxhAoGAMTyh\nXTLS4h0GulfEMGO6pFQjKi3MBaRbYPvfAnZt11etD1byJmc4W0d9xz8dcT1zuu5m\nGbYB3rQhHlnByiIjhvG4IsTjoYm0LIjFIGnHyuHwHmZNmPU5NcTgq0MQvRkyzUeB\nKvu8UD9LU/TECzLXWyL1zn2Xp7ffQxB1sPq9Qo8CgYA5Eqf1YZm3dhCeTl48QdKW\noU4XfDx3FAc5l5ggVzw4iTUC9IAcGBwNnrEFwlkN/poc+M+55fb3cWij+AudV9uD\nojxVtacRAj633wO+ofqwRVBXjKBrnH7v8B8WRH5p5r1TZkli1JIGI2K63BtoLxR1\n9kUCWvwb+vOg9EvkyAlFtQ==\n-----END PRIVATE KEY-----\n",
+    "client_email": "firebase-adminsdk-fbsvc@quiz-builder-26e4c.iam.gserviceaccount.com",
+    "client_id": "112008492515472906144",
+    "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+    "token_uri": "https://oauth2.googleapis.com/token",
+    "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+    "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40quiz-builder-26e4c.iam.gserviceaccount.com",
+    "universe_domain": "googleapis.com"
+  }
