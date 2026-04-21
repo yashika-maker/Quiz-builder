@@ -221,7 +221,8 @@
         }
         
         .form-input,
-        .form-select {
+        .form-select,
+        .form-textarea {
             width: 100%;
             border: 2px solid #0A0A0A;
             background: #FFFFFF;
@@ -235,14 +236,16 @@
         
         @media (min-width: 640px) {
             .form-input,
-            .form-select {
+            .form-select,
+            .form-textarea {
                 font-size: 1.125rem;
                 padding: 1rem 1.25rem;
             }
         }
         
         .form-input:focus,
-        .form-select:focus {
+        .form-select:focus,
+        .form-textarea:focus {
             outline: none;
             background: #FFFFFF;
             box-shadow: 4px 4px 0px 0px rgba(10, 10, 10, 1);
@@ -255,6 +258,11 @@
         
         .form-select {
             cursor: pointer;
+        }
+
+        .form-textarea {
+            min-height: 110px;
+            resize: vertical;
         }
         
         .difficulty-options {
@@ -392,6 +400,77 @@
             border-color: #0A0A0A;
             box-shadow: 4px 4px 0px 0px rgba(10, 10, 10, 1);
             transform: translate(-2px, -2px);
+        }
+
+        .manual-question-card {
+            background: #FFFFFF;
+            border: 2px solid #0A0A0A;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .manual-question-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .manual-question-title {
+            font-size: 0.875rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .remove-question-btn {
+            border: 2px solid #0A0A0A;
+            background: #FFFFFF;
+            color: #0A0A0A;
+            font-family: 'Nunito', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.55rem 0.8rem;
+            cursor: pointer;
+        }
+
+        .remove-question-btn:hover {
+            background: #0A0A0A;
+            color: #FFFFFF;
+        }
+
+        .manual-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        @media (max-width: 640px) {
+            .manual-options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .add-question-btn {
+            width: 100%;
+            border: 2px dashed #0A0A0A;
+            background: #FFFDE7;
+            color: #0A0A0A;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 1rem;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+
+        .add-question-btn:hover {
+            background: #FFD836;
         }
         
         .btn-group {
@@ -601,6 +680,24 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Manual Question Toggle -->
+                <div class="toggle-group">
+                    <span class="toggle-label">Add Your Own Question</span>
+                    <div class="toggle-switch" id="manualQuestionToggle" onclick="toggleManualQuestions()">
+                        <div class="toggle-slider"></div>
+                    </div>
+                </div>
+
+                <input type="hidden" id="manual_questions_enabled" name="manual_questions_enabled" value="false">
+
+                <!-- Manual Questions (hidden by default) -->
+                <div id="manualQuestionsSection" class="hidden">
+                    <div id="manualQuestionsList"></div>
+                    <button type="button" class="add-question-btn" onclick="addManualQuestion()">
+                        Add Another Question
+                    </button>
+                </div>
                 
                 <div class="btn-group">
                     <button type="button" class="btn btn-secondary" onclick="goToStep1()">
@@ -688,6 +785,90 @@
                 revealModeInput.value = '';
             }
         }
+
+        function updateManualQuestionTitles() {
+            document.querySelectorAll('.manual-question-card').forEach(function(card, index) {
+                card.querySelector('.manual-question-title').textContent = 'Custom Question ' + (index + 1);
+            });
+        }
+
+        function addManualQuestion() {
+            const list = document.getElementById('manualQuestionsList');
+            const questionCount = list.querySelectorAll('.manual-question-card').length + 1;
+            const card = document.createElement('div');
+            card.className = 'manual-question-card';
+            card.innerHTML = `
+                <div class="manual-question-header">
+                    <h3 class="manual-question-title">Custom Question ${questionCount}</h3>
+                    <button type="button" class="remove-question-btn" onclick="removeManualQuestion(this)">Remove</button>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Question</label>
+                    <textarea name="manual_question[]" class="form-textarea" placeholder="Write your own question"></textarea>
+                </div>
+
+                <div class="manual-options-grid">
+                    <div class="form-group">
+                        <label class="form-label">Option 1</label>
+                        <input type="text" name="manual_option_1[]" class="form-input" placeholder="First option">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Option 2</label>
+                        <input type="text" name="manual_option_2[]" class="form-input" placeholder="Second option">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Option 3</label>
+                        <input type="text" name="manual_option_3[]" class="form-input" placeholder="Third option">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Option 4</label>
+                        <input type="text" name="manual_option_4[]" class="form-input" placeholder="Fourth option">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Correct Option No.</label>
+                    <select name="manual_correct_option[]" class="form-select">
+                        <option value="">Select correct option</option>
+                        <option value="1">Option 1</option>
+                        <option value="2">Option 2</option>
+                        <option value="3">Option 3</option>
+                        <option value="4">Option 4</option>
+                    </select>
+                </div>
+            `;
+            list.appendChild(card);
+        }
+
+        function removeManualQuestion(button) {
+            button.closest('.manual-question-card').remove();
+            updateManualQuestionTitles();
+
+            if (!document.querySelector('.manual-question-card')) {
+                addManualQuestion();
+            }
+        }
+
+        function toggleManualQuestions() {
+            const toggle = document.getElementById('manualQuestionToggle');
+            const manualSection = document.getElementById('manualQuestionsSection');
+            const manualEnabled = document.getElementById('manual_questions_enabled');
+            
+            toggle.classList.toggle('active');
+            
+            if (toggle.classList.contains('active')) {
+                manualSection.classList.remove('hidden');
+                manualEnabled.value = 'true';
+
+                if (!document.querySelector('.manual-question-card')) {
+                    addManualQuestion();
+                }
+            } else {
+                manualSection.classList.add('hidden');
+                manualEnabled.value = 'false';
+            }
+        }
         
         // Step navigation
         function goToStep2() {
@@ -732,6 +913,7 @@
             const timeLimit = document.getElementById('time_limit').value;
             const answerRevealEnabled = document.getElementById('answer_reveal_enabled').value;
             const answerRevealMode = document.getElementById('answer_reveal_mode').value;
+            const manualQuestionsEnabled = document.getElementById('manual_questions_enabled').value;
             
             if (timeLimitEnabled === 'true' && !timeLimit) {
                 e.preventDefault();
@@ -743,6 +925,31 @@
                 e.preventDefault();
                 alert('Please select an answer reveal mode or disable the option');
                 return;
+            }
+
+            if (manualQuestionsEnabled === 'true') {
+                const manualCards = document.querySelectorAll('.manual-question-card');
+
+                if (!manualCards.length) {
+                    e.preventDefault();
+                    alert('Please add a manual question or disable the option');
+                    return;
+                }
+
+                for (const card of manualCards) {
+                    const question = card.querySelector('[name="manual_question[]"]').value.trim();
+                    const option1 = card.querySelector('[name="manual_option_1[]"]').value.trim();
+                    const option2 = card.querySelector('[name="manual_option_2[]"]').value.trim();
+                    const option3 = card.querySelector('[name="manual_option_3[]"]').value.trim();
+                    const option4 = card.querySelector('[name="manual_option_4[]"]').value.trim();
+                    const correctOption = card.querySelector('[name="manual_correct_option[]"]').value;
+
+                    if (!question || !option1 || !option2 || !option3 || !option4 || !correctOption) {
+                        e.preventDefault();
+                        alert('Please complete each manual question, all 4 options, and the correct option number');
+                        return;
+                    }
+                }
             }
         });
     </script>

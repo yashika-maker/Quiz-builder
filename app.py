@@ -43,6 +43,48 @@ def generate_sample_quiz(topic, difficulty, num_questions):
     return quiz
 
 
+def collect_manual_questions(form):
+    if form.get("manual_questions_enabled") != "true":
+        return []
+
+    questions = form.getlist("manual_question[]")
+    option_1_values = form.getlist("manual_option_1[]")
+    option_2_values = form.getlist("manual_option_2[]")
+    option_3_values = form.getlist("manual_option_3[]")
+    option_4_values = form.getlist("manual_option_4[]")
+    correct_options = form.getlist("manual_correct_option[]")
+
+    manual_questions = []
+
+    for index, question in enumerate(questions):
+        options = [
+            option_1_values[index].strip() if index < len(option_1_values) else "",
+            option_2_values[index].strip() if index < len(option_2_values) else "",
+            option_3_values[index].strip() if index < len(option_3_values) else "",
+            option_4_values[index].strip() if index < len(option_4_values) else ""
+        ]
+        correct_option = correct_options[index].strip() if index < len(correct_options) else ""
+        question_text = question.strip()
+
+        if not question_text and not any(options) and not correct_option:
+            continue
+
+        if not question_text or not all(options) or correct_option not in ["1", "2", "3", "4"]:
+            raise ValueError("Please complete every manual question, all 4 options, and a correct option number from 1 to 4")
+
+        manual_questions.append({
+            "question": question_text,
+            "options": options,
+            "answer": options[int(correct_option) - 1],
+            "source": "manual"
+        })
+
+    if not manual_questions:
+        raise ValueError("Please add at least one manual question or disable the manual question option")
+
+    return manual_questions
+
+
 # -------------------------------
 # HOME PAGE
 # -------------------------------
@@ -109,13 +151,21 @@ def setup_quiz():
     if not topic or not difficulty or not num_questions:
         return "Missing quiz details"
 
-    quiz_questions = generate_sample_quiz(topic, difficulty, num_questions)
+    try:
+        generated_questions = generate_sample_quiz(topic, difficulty, num_questions)
+        manual_questions = collect_manual_questions(request.form)
+    except ValueError as error:
+        return str(error)
+
+    quiz_questions = generated_questions + manual_questions
 
     ref = db.reference(f"rooms/{room_code}")
     ref.update({
         "topic": topic,
         "difficulty": difficulty,
-        "num_questions": int(num_questions),
+        "generated_questions": int(num_questions),
+        "manual_questions_count": len(manual_questions),
+        "num_questions": len(quiz_questions),
         "answer_reveal_mode": answer_reveal_mode,
         "time_limit": int(time_limit) if time_limit else None,
         "quiz": quiz_questions,
@@ -233,3 +283,4 @@ def start_game(room_code):
 # -------------------------------
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5050, debug=True)
+
