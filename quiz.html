@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizora Question</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@700;800;900&family=Red+Hat+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #fffdf5;
+            color: #050505;
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .quiz-page {
+            min-height: 100vh;
+            padding: 2.25rem 5.1vw 2.6rem;
+        }
+
+        .quiz-header {
+            align-items: flex-start;
+            display: flex;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+
+        .topic-title {
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(3rem, 4.2vw, 5.15rem);
+            font-weight: 700;
+            line-height: 0.88;
+            margin-bottom: 1.05rem;
+        }
+
+        .room-code {
+            color: #8e8e8e;
+            font-size: clamp(1.15rem, 1.55vw, 2rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .question-meta {
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(2rem, 2.9vw, 4rem);
+            font-weight: 700;
+            line-height: 0.95;
+            padding-top: 0.1rem;
+            text-align: right;
+            text-transform: uppercase;
+        }
+
+        .timer {
+            color: #f4c66d;
+            font-family: 'Red Hat Display', sans-serif;
+            font-size: clamp(2rem, 3vw, 4rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-top: 1.55rem;
+            text-align: center;
+        }
+
+        .timer.warning {
+            color: #e97868;
+        }
+
+        .host-status {
+            color: #8e8e8e;
+            font-family: 'Nunito', sans-serif;
+            font-size: clamp(0.9rem, 1.05vw, 1.25rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            margin-top: 1rem;
+            text-transform: uppercase;
+        }
+
+        .answered-list {
+            color: #1f5f22;
+            display: block;
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(1.15rem, 1.45vw, 1.7rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-top: 0.5rem;
+            max-width: 420px;
+            text-transform: none;
+        }
+
+        .ready-stage,
+        .waiting-stage {
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            min-height: 62vh;
+            text-align: center;
+        }
+
+        .ready-text,
+        .waiting-text {
+            font-family: 'Red Hat Display', sans-serif;
+            font-size: clamp(3rem, 7vw, 7.6rem);
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .ready-count {
+            display: inline-block;
+            min-width: 1.05em;
+        }
+
+        .question-stage {
+            margin-top: clamp(2.5rem, 5vw, 4.7rem);
+        }
+
+        .question-row {
+            align-items: center;
+            display: grid;
+            grid-template-columns: 190px minmax(0, 1fr);
+            gap: 2.1rem;
+            margin-bottom: clamp(2.6rem, 4.8vw, 4.8rem);
+        }
+
+        .question-dino {
+            display: block;
+            height: auto;
+            width: clamp(145px, 10vw, 200px);
+        }
+
+        .question-text,
+        .host-question {
+            font-family: 'Red Hat Display', sans-serif;
+            font-size: clamp(2.35rem, 4.05vw, 5.1rem);
+            font-weight: 900;
+            line-height: 1.04;
+            max-width: 1220px;
+        }
+
+        .host-dashboard {
+            margin: 2.8rem auto 0;
+            max-width: 1100px;
+        }
+
+        .chart-card {
+            background: #fff8cf;
+            border-radius: 34px;
+            padding: clamp(1.4rem, 3vw, 2.5rem);
+        }
+
+        .chart-heading {
+            color: #1f5f22;
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(2rem, 2.7vw, 3.3rem);
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .chart-row {
+            align-items: center;
+            display: grid;
+            grid-template-columns: 3.5rem minmax(140px, 1fr) minmax(180px, 2fr) 3rem;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .chart-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .chart-letter {
+            color: #1f5f22;
+            font-family: 'Gaegu', cursive;
+            font-size: 2.6rem;
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .chart-option {
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(1.5rem, 2vw, 2.35rem);
+            font-weight: 700;
+            line-height: 1;
+            overflow-wrap: anywhere;
+        }
+
+        .bar-track {
+            background: #fffdf5;
+            border-radius: 999px;
+            height: 2.2rem;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            background: #1f5f22;
+            border-radius: 999px;
+            height: 100%;
+            min-width: 0;
+            transition: width 0.25s ease;
+            width: 0%;
+        }
+
+        .chart-count {
+            color: #111111;
+            font-family: 'Gaegu', cursive;
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1;
+            text-align: right;
+        }
+
+        .host-players {
+            color: #8e8e8e;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            margin-top: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        .host-player-list {
+            color: #1f5f22;
+            font-family: 'Gaegu', cursive;
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.1;
+            margin-top: 0.4rem;
+            text-transform: none;
+        }
+
+        .host-action-btn {
+            background: #1f5f22;
+            border: 0;
+            border-radius: 999px;
+            color: #fffdf5;
+            cursor: pointer;
+            display: inline-block;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            margin-top: 1.5rem;
+            padding: 0.9rem 1.6rem;
+            text-transform: uppercase;
+        }
+
+        .host-action-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+
+        .result-box,
+        .lock-message {
+            background: #fff5bd;
+            border-radius: 24px;
+            color: #1f5f22;
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(1.7rem, 2.1vw, 2.5rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin: 1.5rem auto 0;
+            max-width: 650px;
+            padding: 1rem 1.5rem;
+            text-align: center;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(160px, 1fr));
+            gap: clamp(2rem, 3.5vw, 4.6rem);
+        }
+
+        .option-group {
+            text-align: center;
+        }
+
+        .option-letter {
+            color: #1f5f22;
+            display: block;
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(2.5rem, 3.6vw, 4.4rem);
+            font-weight: 700;
+            line-height: 0.8;
+            margin-bottom: 1.35rem;
+            text-transform: uppercase;
+        }
+
+        .option-card {
+            align-items: center;
+            background: #ffed7f;
+            border: 0;
+            border-radius: 48px;
+            color: #111111;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            min-height: clamp(145px, 12.3vw, 205px);
+            padding: 2rem;
+            transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+            width: 100%;
+        }
+
+        .option-card:hover {
+            background: #ffe45e;
+            transform: translateY(-5px);
+        }
+
+        .option-card:has(input:checked) {
+            background: #ffd83d;
+            box-shadow: 0 0 0 6px rgba(31, 95, 34, 0.18);
+        }
+
+        .option-card.locked {
+            cursor: default;
+            opacity: 0.62;
+            transform: none;
+        }
+
+        .option-card.locked.selected {
+            background: #ffd83d;
+            box-shadow: 0 0 0 6px rgba(31, 95, 34, 0.18);
+            opacity: 1;
+        }
+
+        .option-card input {
+            clip: rect(0 0 0 0);
+            clip-path: inset(50%);
+            height: 1px;
+            overflow: hidden;
+            position: absolute;
+            white-space: nowrap;
+            width: 1px;
+        }
+
+        .option-text {
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(2.3rem, 3.55vw, 4.5rem);
+            font-weight: 700;
+            line-height: 0.9;
+        }
+
+        .submit-btn {
+            background: #1f5f22;
+            border: 0;
+            border-radius: 999px;
+            color: #fffdf5;
+            cursor: pointer;
+            display: block;
+            font-family: 'Nunito', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            margin: 2rem auto 0;
+            padding: 0.95rem 2rem;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 1050px) {
+            .quiz-page {
+                padding: 2rem 1.4rem 3rem;
+            }
+
+            .quiz-header {
+                flex-direction: column;
+            }
+
+            .question-meta,
+            .timer {
+                text-align: left;
+            }
+
+            .question-stage {
+                margin-top: 3.25rem;
+            }
+
+            .question-row {
+                grid-template-columns: 125px 1fr;
+                gap: 1.35rem;
+                margin-bottom: 2.4rem;
+            }
+
+            .question-dino {
+                width: 120px;
+            }
+
+            .options-grid {
+                grid-template-columns: repeat(2, minmax(150px, 1fr));
+                gap: 1.8rem;
+            }
+
+            .chart-row {
+                grid-template-columns: 2.5rem minmax(120px, 1fr);
+            }
+
+            .bar-track,
+            .chart-count {
+                grid-column: 2;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .question-row {
+                grid-template-columns: 1fr;
+            }
+
+            .question-dino {
+                width: 90px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .option-card {
+                border-radius: 30px;
+                min-height: 130px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="quiz-page">
+        <header class="quiz-header">
+            <div>
+                <h1 class="topic-title">{{ topic }}</h1>
+                <p class="room-code">Room : {{ room_code }}</p>
+            </div>
+
+            {% if not is_starting %}
+            <div class="question-meta">
+                <p>Question {{ current_question }} of {{ total_questions }}</p>
+
+                {% if time_remaining is not none %}
+                <p class="timer" id="timer" data-seconds="{{ time_remaining }}">{{ time_remaining }}s</p>
+                {% endif %}
+
+                {% if is_host %}
+                <div class="host-status">
+                    <p><span id="topAnsweredCount">{{ answered_count }}</span>/<span id="topTotalPlayers">{{ total_players }}</span> answered</p>
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </header>
+
+        {% if is_starting %}
+        <main class="ready-stage">
+            <p class="ready-text">Starting Quiz in <span class="ready-count" id="startCount">{{ countdown_seconds }}</span>...</p>
+            <form id="beginQuizForm" method="POST" action="{{ url_for('begin_quiz') }}"></form>
+        </main>
+
+        {% elif is_host %}
+        <main class="host-dashboard">
+            <h2 class="host-question">{{ question.question }}</h2>
+
+            <section class="chart-card">
+                <p class="chart-heading">
+                    <span id="answeredCount">{{ answered_count }}</span>/<span id="totalPlayers">{{ total_players }}</span> answered
+                </p>
+
+                <div class="answer-chart">
+                    {% set letters = ['A', 'B', 'C', 'D'] %}
+                    {% for option in question.options %}
+                    {% set letter = letters[loop.index0] %}
+                    <div class="chart-row">
+                        <span class="chart-letter">{{ letter }}</span>
+                        <span class="chart-option">{{ option }}</span>
+                        <div class="bar-track">
+                            <div class="bar-fill" data-bar="{{ letter }}" style="width: {{ (answer_counts.get(letter, 0) / chart_total * 100)|round(0) }}%;"></div>
+                        </div>
+                        <span class="chart-count" data-count="{{ letter }}">{{ answer_counts.get(letter, 0) }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <div class="host-players">
+                    <p>Answered players</p>
+                    <p class="host-player-list" id="answeredPlayers">
+                        {% if answered_players %}
+                            {{ answered_players|join(', ') }}
+                        {% else %}
+                            Waiting for answers...
+                        {% endif %}
+                    </p>
+                </div>
+
+                <button class="host-action-btn" id="endQuestionBtn" type="button" {% if is_question_ended %}disabled{% endif %}>
+                    {% if is_question_ended %}Answers Checked{% else %}End Question / Check Answers{% endif %}
+                </button>
+
+                <div class="result-box" id="hostResultBox" {% if not is_question_ended %}hidden{% endif %}>
+                    Correct answer: {{ correct_letter }}. Scores updated.
+                </div>
+            </section>
+        </main>
+
+        {% elif is_waiting_next %}
+        <main class="waiting-stage">
+            <p class="waiting-text">Waiting For Next Question...</p>
+        </main>
+
+        {% else %}
+        <main class="question-stage">
+            <section class="question-row">
+                <img
+                    class="question-dino"
+                    src="{{ url_for('static', filename='images/mini-dino.png') }}"
+                    alt=""
+                    aria-hidden="true"
+                >
+                <h2 class="question-text">{{ question.question }}</h2>
+            </section>
+
+            <form id="answerForm" method="POST" action="{{ url_for('submit_answer') }}">
+                <input type="hidden" name="room_code" value="{{ room_code }}">
+                <input type="hidden" name="player_name" value="{{ player_name }}">
+                <input type="hidden" name="question_index" value="{{ question_index }}">
+
+                <div class="options-grid">
+                    {% set letters = ['A', 'B', 'C', 'D'] %}
+                    {% for option in question.options %}
+                    {% set letter = letters[loop.index0] %}
+                    <div class="option-group">
+                        <span class="option-letter">{{ letter }}</span>
+                        <label class="option-card {% if locked_answer %}locked{% endif %} {% if locked_answer == letter %}selected{% endif %}">
+                            <input
+                                type="radio"
+                                name="selected_answer"
+                                value="{{ letter }}"
+                                required
+                                {% if locked_answer == letter %}checked{% endif %}
+                                {% if locked_answer %}disabled{% endif %}
+                            >
+                            <span class="option-text">{{ option }}</span>
+                        </label>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                {% if not locked_answer %}
+                <button type="submit" class="submit-btn">Submit Answer</button>
+                {% endif %}
+            </form>
+
+            {% if locked_answer %}
+            <p class="lock-message" id="lockMessage">Answer locked. Waiting for everyone...</p>
+            {% else %}
+            <p class="lock-message" id="lockMessage" hidden>Answer locked. Waiting for everyone...</p>
+            {% endif %}
+        </main>
+        {% endif %}
+    </div>
+
+    {% if is_starting %}
+    <script>
+        var startSecondsLeft = Number(document.getElementById('startCount').textContent);
+        var startCount = document.getElementById('startCount');
+        var beginQuizForm = document.getElementById('beginQuizForm');
+
+        var startCountdown = setInterval(function() {
+            startSecondsLeft -= 1;
+            startCount.textContent = startSecondsLeft;
+
+            if (startSecondsLeft <= 0) {
+                clearInterval(startCountdown);
+                beginQuizForm.submit();
+            }
+        }, 1000);
+    </script>
+    {% endif %}
+
+    {% if not is_starting %}
+    <script>
+        var isHost = {{ 'true' if is_host else 'false' }};
+        var roomCode = {{ room_code|tojson }};
+        var questionIndex = {{ question_index|tojson }};
+        var playerName = {{ player_name|tojson }};
+        var answerForm = document.getElementById('answerForm');
+        var lockMessage = document.getElementById('lockMessage');
+        var endQuestionBtn = document.getElementById('endQuestionBtn');
+        var hostResultBox = document.getElementById('hostResultBox');
+
+        function updateHostChart(status) {
+            var answeredCount = document.getElementById('answeredCount');
+            var totalPlayers = document.getElementById('totalPlayers');
+            var topAnsweredCount = document.getElementById('topAnsweredCount');
+            var topTotalPlayers = document.getElementById('topTotalPlayers');
+            var answeredPlayers = document.getElementById('answeredPlayers');
+            var totalAnswered = status.answered_count || 0;
+            var counts = status.counts || {};
+
+            if (answeredCount) {
+                answeredCount.textContent = totalAnswered;
+            }
+
+            if (totalPlayers) {
+                totalPlayers.textContent = status.total_players || 0;
+            }
+
+            if (topAnsweredCount) {
+                topAnsweredCount.textContent = totalAnswered;
+            }
+
+            if (topTotalPlayers) {
+                topTotalPlayers.textContent = status.total_players || 0;
+            }
+
+            ['A', 'B', 'C', 'D'].forEach(function(letter) {
+                var count = counts[letter] || 0;
+                var countElement = document.querySelector('[data-count="' + letter + '"]');
+                var barElement = document.querySelector('[data-bar="' + letter + '"]');
+                var percent = totalAnswered > 0 ? (count / totalAnswered) * 100 : 0;
+
+                if (countElement) {
+                    countElement.textContent = count;
+                }
+
+                if (barElement) {
+                    barElement.style.width = percent + '%';
+                }
+            });
+
+            if (answeredPlayers) {
+                if (status.answered_players && status.answered_players.length > 0) {
+                    answeredPlayers.textContent = status.answered_players.join(', ');
+                } else {
+                    answeredPlayers.textContent = 'Waiting for answers...';
+                }
+            }
+
+            if (status.is_ended && hostResultBox) {
+                hostResultBox.hidden = false;
+                hostResultBox.textContent = 'Correct answer: ' + status.correct_letter + '. ' + status.correct_count + ' player(s) got it right.';
+            }
+
+            if (status.is_ended && endQuestionBtn) {
+                endQuestionBtn.disabled = true;
+                endQuestionBtn.textContent = 'Answers Checked';
+            }
+        }
+
+        function fetchAnswerStatus() {
+            fetch('{{ url_for("answer_status") }}?room_code=' + encodeURIComponent(roomCode) + '&question_index=' + encodeURIComponent(questionIndex))
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    if (data.success) {
+                        updateHostChart(data);
+                    }
+                });
+        }
+
+        function fetchStudentResult() {
+            fetch('{{ url_for("question_result_status") }}?room_code=' + encodeURIComponent(roomCode) + '&question_index=' + encodeURIComponent(questionIndex) + '&player_name=' + encodeURIComponent(playerName || ''))
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    if (data.success && data.is_ended) {
+                        window.location.href = '{{ url_for("result_page") }}?question_index=' + encodeURIComponent(questionIndex);
+                    }
+                });
+        }
+
+        function endQuestionNow() {
+            if (!isHost || !endQuestionBtn || endQuestionBtn.disabled) {
+                return;
+            }
+
+            var formData = new FormData();
+            formData.append('room_code', roomCode);
+            formData.append('question_index', questionIndex);
+
+            endQuestionBtn.disabled = true;
+            endQuestionBtn.textContent = 'Checking...';
+
+            fetch('{{ url_for("end_question") }}', {
+                method: 'POST',
+                body: formData
+            })
+            .then(function(response) {
+                return response.json().then(function(data) {
+                    if (!response.ok || !data.success) {
+                        throw new Error(data.message || 'Could not check answers.');
+                    }
+
+                    endQuestionBtn.textContent = 'Answers Checked';
+
+                    if (hostResultBox) {
+                        hostResultBox.hidden = false;
+                        hostResultBox.textContent =
+                            'Correct answer: ' + data.correct_letter + '. ' +
+                            data.correct_count + ' player(s) got it right.';
+                    }
+
+                    fetchAnswerStatus();
+                });
+            })
+            .catch(function(error) {
+                endQuestionBtn.disabled = false;
+                endQuestionBtn.textContent = 'End Question / Check Answers';
+                console.error(error.message);
+            });
+        }
+
+        if (isHost) {
+            fetchAnswerStatus();
+            setInterval(fetchAnswerStatus, 2000);
+        } else if (!{{ 'true' if is_waiting_next else 'false' }}) {
+            fetchStudentResult();
+            setInterval(fetchStudentResult, 2000);
+        }
+
+        if (endQuestionBtn) {
+            endQuestionBtn.addEventListener('click', function() {
+                endQuestionNow();
+            });
+        }
+
+        if (answerForm) {
+            answerForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                var selectedInput = answerForm.querySelector('input[name="selected_answer"]:checked');
+                var submitButton = answerForm.querySelector('.submit-btn');
+
+                if (!selectedInput) {
+                    return;
+                }
+
+                if (submitButton) {
+                    submitButton.disabled = true;
+                    submitButton.textContent = 'Locking...';
+                }
+
+                fetch(answerForm.action, {
+                    method: 'POST',
+                    body: new FormData(answerForm),
+                    headers: {
+                        'X-Requested-With': 'XMLHttpRequest'
+                    }
+                })
+                .then(function(response) {
+                    return response.json().then(function(data) {
+                        if (!response.ok || !data.success) {
+                            throw new Error(data.message || 'Could not save answer.');
+                        }
+
+                        answerForm.querySelectorAll('input[name="selected_answer"]').forEach(function(input) {
+                            input.disabled = true;
+                        });
+
+                        answerForm.querySelectorAll('.option-card').forEach(function(card) {
+                            card.classList.add('locked');
+                        });
+
+                        selectedInput.closest('.option-card').classList.add('selected');
+
+                        if (submitButton) {
+                            submitButton.remove();
+                        }
+
+                        if (lockMessage) {
+                            lockMessage.hidden = false;
+                        }
+                    });
+                })
+                .catch(function(error) {
+                    if (submitButton) {
+                        submitButton.disabled = false;
+                        submitButton.textContent = 'Submit Answer';
+                    }
+
+                    alert(error.message);
+                });
+            });
+        }
+
+        {% if time_remaining is not none %}
+        var timer = document.getElementById('timer');
+        var secondsLeft = Number(timer.dataset.seconds);
+
+        function formatTime(totalSeconds) {
+            var minutes = Math.floor(totalSeconds / 60);
+            var seconds = totalSeconds % 60;
+            return minutes + ':' + String(seconds).padStart(2, '0');
+        }
+
+        function updateTimer() {
+            timer.textContent = formatTime(secondsLeft);
+
+            if (secondsLeft <= 10) {
+                timer.classList.add('warning');
+            }
+
+            if (secondsLeft <= 0) {
+                clearInterval(countdown);
+                timer.textContent = 'Time up';
+
+                if (isHost) {
+                    endQuestionNow();
+                }
+
+                return;
+            }
+
+            secondsLeft -= 1;
+        }
+
+        updateTimer();
+        var countdown = setInterval(updateTimer, 1000);
+        {% endif %}
+    </script>
+    {% endif %}
+</body>
+</html>
+
+
+
+
+
+
+
+
+

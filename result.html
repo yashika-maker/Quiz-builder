@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Result</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Nunito:wght@700;800;900&family=Red+Hat+Display:wght@700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #fffdf5;
+            color: #050505;
+            font-family: 'Nunito', sans-serif;
+            min-height: 100vh;
+        }
+
+        .result-page {
+            min-height: 100vh;
+            padding: 2.4rem 5vw;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        .topic-title {
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(3rem, 4.2vw, 5.15rem);
+            font-weight: 700;
+            line-height: 0.88;
+            margin-bottom: 1rem;
+        }
+
+        .room-code {
+            color: #8e8e8e;
+            font-size: clamp(1.15rem, 1.55vw, 2rem);
+            font-weight: 900;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .question-meta {
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(2rem, 2.9vw, 4rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            text-align: right;
+        }
+
+        .result-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-card {
+            background: #fff8cf;
+            border-radius: 36px;
+            max-width: 760px;
+            width: 100%;
+            padding: 2.4rem 2rem;
+            text-align: center;
+        }
+
+        .result-status {
+            font-family: 'Red Hat Display', sans-serif;
+            font-size: clamp(3rem, 6vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1rem;
+        }
+
+        .correct {
+            color: #1f5f22;
+        }
+
+        .wrong {
+            color: #d66d5d;
+        }
+
+        .result-text {
+            font-family: 'Gaegu', cursive;
+            font-size: clamp(2rem, 3vw, 3rem);
+            font-weight: 700;
+            line-height: 1.1;
+            color: #1f5f22;
+            margin-bottom: 1rem;
+        }
+
+        .countdown-text {
+            color: #8e8e8e;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 800px) {
+            .result-header {
+                flex-direction: column;
+            }
+
+            .question-meta {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="result-page">
+        <header class="result-header">
+            <div>
+                <h1 class="topic-title">{{ topic }}</h1>
+                <p class="room-code">Room : {{ room_code }}</p>
+            </div>
+
+            <div class="question-meta">
+                <p>Question {{ current_question }}</p>
+            </div>
+        </header>
+
+        <main class="result-main">
+            <section class="result-card">
+                {% if player_result and player_result.correct %}
+                <h2 class="result-status correct">Correct!</h2>
+                <p class="result-text">You earned 1 point.</p>
+                {% else %}
+                <h2 class="result-status wrong">Wrong!</h2>
+                <p class="result-text">Correct answer: {{ correct_letter }}</p>
+                {% endif %}
+
+                {% if not player_result %}
+                <p class="result-text">No answer was submitted.</p>
+                {% endif %}
+
+                <p class="countdown-text">
+                    Returning in <span id="resultCountdown">{{ countdown_seconds }}</span>...
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        var secondsLeft = Number(document.getElementById('resultCountdown').textContent);
+        var countdown = document.getElementById('resultCountdown');
+
+        var timer = setInterval(function() {
+            secondsLeft -= 1;
+            countdown.textContent = secondsLeft;
+
+            if (secondsLeft <= 0) {
+                clearInterval(timer);
+                window.location.href = "{{ url_for('quiz') }}?from_result=1";
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
